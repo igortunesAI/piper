@@ -1,0 +1,10 @@
+services:
+  piper:
+    image: rhasspy/wyoming-piper:latest
+    container_name: wyoming-piper
+    restart: unless-stopped
+    ports:
+      - "10300:10200"
+    volumes:
+      - ./data:/data
+    command: --data-dir /data --voice ru_RU-irina-medium
